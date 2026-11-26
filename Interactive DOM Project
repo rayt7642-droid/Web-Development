@@ -1,0 +1,197 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Manipulation Practice</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      color: #222;
+    }
+
+    section {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      background-color: #fafafa;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background-color: #0066cc;
+      color: white;
+    }
+
+    button:hover {
+      background-color: #0052a3;
+    }
+
+    input {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      width: 65%;
+    }
+
+   
+    .preview-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 6px;
+      background-color: #e2e8f0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .valid-length {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #34d399;
+    }
+
+   
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .delete-btn {
+      margin-left: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.85rem;
+      background-color: #dc2626;
+    }
+
+    .delete-btn:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+
+
+  <section>
+    <h2>1. Button Content Updater</h2>
+    <p id="status-message">Click the button below to change this message.</p>
+    <button id="update-text-btn" type="button">Update Message</button>
+  </section>
+
+  <section>
+    <h2>2. Real-Time Input Styling</h2>
+    <label for="live-input">Type at least 5 characters (or enter a valid CSS color like "gold" or "#ffcccc"):</label><br /><br />
+    <input type="text" id="live-input" placeholder="Start typing..." />
+    <div id="style-preview" class="preview-box">
+ 
+    </div>
+  </section>
+
+
+  <section>
+    <h2>3. Dynamic Task List</h2>
+    <input type="text" id="item-input" placeholder="Enter a new item..." />
+    <button id="add-item-btn" type="button">Add Item</button>
+    <ul id="dynamic-list">
+    
+    </ul>
+  </section>
+
+  <script>
+  
+    document.addEventListener('DOMContentLoaded', () => {
+      
+ 
+      const updateTextBtn = document.getElementById('update-text-btn');
+      const statusMessage = document.getElementById('status-message');
+      let clickCount = 0;
+
+      updateTextBtn.addEventListener('click', (clickEvent) => {
+    clickCount++;
+    statusMessage.textContent = `Content updated! You have clicked the button ${clickCount} time(s).`;
+  });
+
+     
+      const liveInput = document.getElementById('live-input');
+  const stylePreview = document.getElementById('style-preview');
+
+  liveInput.addEventListener('input', (inputEvent) => {
+    const currentText = inputEvent.target.value.trim();
+
+    if (currentText.length >= 5) {
+      stylePreview.classList.add('valid-length');
+    } else {
+      stylePreview.classList.remove('valid-length');
+    }
+
+    stylePreview.style.backgroundColor = currentText;
+  });
+       
+        if (currentText.length >= 5) {
+          stylePreview.classList.add('valid-length');
+        } else {
+          stylePreview.classList.remove('valid-length');
+        }
+
+       
+        stylePreview.style.backgroundColor = currentText;
+      });
+
+      
+     const itemInput = document.getElementById('item-input');
+  const addItemBtn = document.getElementById('add-item-btn');
+  const dynamicList = document.getElementById('dynamic-list');
+
+  function addListItem(optionalCustomText) {
+    const itemText = (optionalCustomText ?? itemInput.value).trim();
+
+    if (itemText === '') return;
+
+    const listItem = document.createElement('li');
+    listItem.textContent = itemText;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.type = 'button';
+    removeBtn.classList.add('delete-btn');
+
+    removeBtn.addEventListener('click', (removeEvent) => {
+      dynamicList.removeChild(listItem);
+    });
+
+    listItem.appendChild(removeBtn);
+    dynamicList.appendChild(listItem);
+
+    itemInput.value = '';
+    itemInput.focus();
+  }
+
+  addItemBtn.addEventListener('click', (buttonClickEvent) => {
+    addListItem(itemInput.value);
+  });
+
+  itemInput.addEventListener('keydown', (keyPressEvent) => {
+    if (keyPressEvent.key === 'Enter') {
+      addListItem(itemInput.value);
+    }
+  });
+
+});
+  </script>
+</body>
+</html>
