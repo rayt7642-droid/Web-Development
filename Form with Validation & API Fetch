@@ -1,0 +1,673 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Form Validation &amp; Live API Demo</title>
+  <!-- Load Tailwind CSS for responsive, high-contrast styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white flex flex-col justify-between">
+  <!-- Skip to main content link for keyboard & screen-reader users -->
+  <a
+    href="#main-form"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-indigo-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700"
+  >
+    Skip to form
+  </a>
+
+  <!-- Top Navigation / Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+            Developer Inquiry Portal
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600">
+            WCAG AA Accessible Form &bull; Live Validation &bull; Async Fetch API
+          </p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center self-start sm:self-auto gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-800">
+        <span class="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+        API Ready
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="main-form" class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-grow">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <!-- Form Header Banner -->
+      <div class="px-6 sm:px-8 pt-7 pb-5 border-b border-slate-100 bg-slate-50/70">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+          Submit a Project Inquiry
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
+          Complete all required fields marked with <span class="font-semibold text-rose-700" aria-hidden="true">*</span><span class="sr-only">an asterisk</span>. Errors clear automatically as you type.
+        </p>
+      </div>
+
+      <!-- Accessible Form (novalidate allows custom accessible DOM error rendering) -->
+      <form id="inquiryForm" novalidate class="p-6 sm:p-8 space-y-6">
+        <!-- Global Screen-Reader / Visual Summary Banner for Validation Errors -->
+        <div
+          id="formSummaryAlert"
+          role="alert"
+          aria-live="assertive"
+          class="hidden rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900"
+        >
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <div>
+              <p class="font-semibold text-rose-900" id="formSummaryTitle">
+                Please fix the highlighted fields below before submitting.
+              </p>
+              <p class="mt-0.5 text-rose-800 text-xs" id="formSummaryDetail">
+                Focus has been moved to the first field that requires attention.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Responsive Row for Name & Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Field 1: Full Name (type="text") -->
+          <div>
+            <label for="fullName" class="block text-sm font-semibold text-slate-900 mb-1.5">
+              Full Name <span class="text-rose-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="fullName-hint fullName-error"
+              placeholder="e.g., Jordan Rivera"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/25"
+            />
+            <p id="fullName-hint" class="mt-1.5 text-xs text-slate-600">
+              Enter your first and last name.
+            </p>
+            <p
+              id="fullName-error"
+              role="alert"
+              aria-live="polite"
+              class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-700"
+            ></p>
+          </div>
+
+          <!-- Field 2: Email Address (type="email") -->
+          <div>
+            <label for="emailAddress" class="block text-sm font-semibold text-slate-900 mb-1.5">
+              Email Address <span class="text-rose-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="emailAddress"
+              name="emailAddress"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="emailAddress-hint emailAddress-error"
+              placeholder="e.g., jordan@example.com"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/25"
+            />
+            <p id="emailAddress-hint" class="mt-1.5 text-xs text-slate-600">
+              Must include an <code class="font-mono text-slate-800">@</code> symbol and domain.
+            </p>
+            <p
+              id="emailAddress-error"
+              role="alert"
+              aria-live="polite"
+              class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-700"
+            ></p>
+          </div>
+        </div>
+
+        <!-- Two-Column Responsive Row for Website URL & Topic -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Field 3: Portfolio / Website URL (type="url") -->
+          <div>
+            <label for="websiteUrl" class="block text-sm font-semibold text-slate-900 mb-1.5">
+              Website or Portfolio URL <span class="text-rose-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="url"
+              id="websiteUrl"
+              name="websiteUrl"
+              autocomplete="url"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="websiteUrl-hint websiteUrl-error"
+              placeholder="https://example.com"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/25"
+            />
+            <p id="websiteUrl-hint" class="mt-1.5 text-xs text-slate-600">
+              Include <code class="font-mono text-slate-800">https://</code> or <code class="font-mono text-slate-800">http://</code>.
+            </p>
+            <p
+              id="websiteUrl-error"
+              role="alert"
+              aria-live="polite"
+              class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-700"
+            ></p>
+          </div>
+
+          <!-- Field 4: Inquiry Category (<select>) -->
+          <div>
+            <label for="inquiryTopic" class="block text-sm font-semibold text-slate-900 mb-1.5">
+              Inquiry Topic <span class="text-rose-700" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="inquiryTopic"
+              name="inquiryTopic"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="inquiryTopic-hint inquiryTopic-error"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/25"
+            >
+              <option value="">-- Select a topic --</option>
+              <option value="accessibility-audit">Accessibility Audit (WCAG)</option>
+              <option value="frontend-architecture">Frontend Architecture</option>
+              <option value="api-integration">API &amp; Backend Integration</option>
+              <option value="general-support">General Partnership / Support</option>
+            </select>
+            <p id="inquiryTopic-hint" class="mt-1.5 text-xs text-slate-600">
+              Choose the category that best matches your request.
+            </p>
+            <p
+              id="inquiryTopic-error"
+              role="alert"
+              aria-live="polite"
+              class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-700"
+            ></p>
+          </div>
+        </div>
+
+        <!-- Field 5: Project Details (<textarea>) -->
+        <div>
+          <label for="projectMessage" class="block text-sm font-semibold text-slate-900 mb-1.5">
+            Project Summary <span class="text-rose-700" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="projectMessage"
+            name="projectMessage"
+            rows="4"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="projectMessage-hint projectMessage-error"
+            placeholder="Describe your goals, timeline, or technical requirements..."
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/25"
+          ></textarea>
+          <p id="projectMessage-hint" class="mt-1.5 text-xs text-slate-600">
+            Provide at least a brief description of your inquiry.
+          </p>
+          <p
+            id="projectMessage-error"
+            role="alert"
+            aria-live="polite"
+            class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-700"
+          ></p>
+        </div>
+
+        <!-- Bonus Control: Optional Toggle to Test API Failure / Error Handling -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+          <input
+            type="checkbox"
+            id="simulateApiError"
+            name="simulateApiError"
+            class="mt-1 h-4 w-4 rounded border-slate-400 text-indigo-700 focus:ring-2 focus:ring-indigo-600"
+          />
+          <label for="simulateApiError" class="text-xs sm:text-sm text-slate-700 leading-snug cursor-pointer">
+            <span class="font-semibold text-slate-900">Simulate API Error (Test <code class="font-mono text-xs bg-slate-200/80 px-1 py-0.5 rounded">response.ok</code> &amp; <code class="font-mono text-xs bg-slate-200/80 px-1 py-0.5 rounded">.catch()</code>):</span>
+            Check this box to send the request to a non-existent endpoint (<code class="font-mono text-xs">404</code>) and verify graceful DOM error handling.
+          </label>
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            id="resetBtn"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
+          >
+            Clear Form
+          </button>
+
+          <button
+            type="submit"
+            id="submitBtn"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span id="submitBtnText">Submit Inquiry via API</span>
+            <svg id="submitSpinner" class="hidden animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Live API Output Region (Success or Error Feedback in DOM) -->
+    <section
+      id="apiResultSection"
+      aria-live="polite"
+      aria-atomic="true"
+      class="hidden mt-6 rounded-2xl border shadow-sm overflow-hidden transition-all"
+    >
+      <div id="apiResultHeader" class="px-6 py-4 flex items-center justify-between border-b">
+        <div class="flex items-center gap-2.5">
+          <span id="apiResultIcon" aria-hidden="true"></span>
+          <h3 id="apiResultTitle" class="text-base font-bold"></h3>
+        </div>
+        <span id="apiStatusBadge" class="rounded-full px-2.5 py-0.5 text-xs font-mono font-semibold"></span>
+      </div>
+
+      <div class="p-6 bg-white space-y-4">
+        <p id="apiResultMessage" class="text-sm text-slate-700 leading-relaxed"></p>
+
+        <!-- Rendered JSON Payload / Live Quote Card -->
+        <div id="apiPayloadWrapper" class="hidden space-y-3">
+          <div class="rounded-xl bg-slate-900 text-slate-100 p-4 overflow-x-auto">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 border-b border-slate-800 pb-1.5">
+              <span>API Response Payload (JSON)</span>
+              <span id="apiEndpointLabel" class="font-mono text-indigo-300"></span>
+            </div>
+            <pre id="apiJsonOutput" class="text-xs font-mono leading-relaxed text-emerald-300"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Built with semantic HTML5, ARIA live regions, and vanilla JavaScript.</p>
+      <p>Powered by JSONPlaceholder Public REST API</p>
+    </div>
+  </footer>
+
+  <!-- Validation & Fetch API Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // DOM References
+      const form = document.getElementById('inquiryForm');
+      const resetBtn = document.getElementById('resetBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitBtnText = document.getElementById('submitBtnText');
+      const submitSpinner = document.getElementById('submitSpinner');
+      const simulateApiErrorCheckbox = document.getElementById('simulateApiError');
+
+      const formSummaryAlert = document.getElementById('formSummaryAlert');
+      const formSummaryTitle = document.getElementById('formSummaryTitle');
+
+      const apiResultSection = document.getElementById('apiResultSection');
+      const apiResultHeader = document.getElementById('apiResultHeader');
+      const apiResultIcon = document.getElementById('apiResultIcon');
+      const apiResultTitle = document.getElementById('apiResultTitle');
+      const apiStatusBadge = document.getElementById('apiStatusBadge');
+      const apiResultMessage = document.getElementById('apiResultMessage');
+      const apiPayloadWrapper = document.getElementById('apiPayloadWrapper');
+      const apiEndpointLabel = document.getElementById('apiEndpointLabel');
+      const apiJsonOutput = document.getElementById('apiJsonOutput');
+
+      // Field definitions with custom empty & format validators
+      const fields = [
+        {
+          id: 'fullName',
+          label: 'Full Name',
+          validate: (value) => {
+            if (!value.trim()) {
+              return 'Full Name is required. Please enter your name.';
+            }
+            if (value.trim().length < 2) {
+              return 'Full Name must be at least 2 characters long.';
+            }
+            return '';
+          },
+        },
+        {
+          id: 'emailAddress',
+          label: 'Email Address',
+          validate: (value) => {
+            const trimmed = value.trim();
+            if (!trimmed) {
+              return 'Email Address is required.';
+            }
+            // Format validation: must contain @ and valid domain structure
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            if (!trimmed.includes('@') || !emailRegex.test(trimmed)) {
+              return 'Please enter a valid email address containing "@" and a domain (e.g., name@domain.com).';
+            }
+            return '';
+          },
+        },
+        {
+          id: 'websiteUrl',
+          label: 'Website or Portfolio URL',
+          validate: (value) => {
+            const trimmed = value.trim();
+            if (!trimmed) {
+              return 'Website or Portfolio URL is required.';
+            }
+            // Format validation using built-in URL parser + protocol check
+            try {
+              const parsed = new URL(trimmed);
+              if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+                return 'URL must start with http:// or https://.';
+              }
+              if (!parsed.hostname.includes('.')) {
+                return 'Please enter a valid domain name (e.g., https://example.com).';
+              }
+            } catch (_) {
+              return 'Please enter a valid URL starting with https:// (e.g., https://example.com).';
+            }
+            return '';
+          },
+        },
+        {
+          id: 'inquiryTopic',
+          label: 'Inquiry Topic',
+          validate: (value) => {
+            if (!value.trim()) {
+              return 'Please select an inquiry topic from the dropdown list.';
+            }
+            return '';
+          },
+        },
+        {
+          id: 'projectMessage',
+          label: 'Project Summary',
+          validate: (value) => {
+            const trimmed = value.trim();
+            if (!trimmed) {
+              return 'Project Summary is required. Please tell us about your inquiry.';
+            }
+            if (trimmed.length < 10) {
+              return 'Please provide at least 10 characters so we understand your request.';
+            }
+            return '';
+          },
+        },
+      ];
+
+      // Inline SVG warning icon for field errors
+      const errorIconSvg = `
+        <svg class="w-4 h-4 text-rose-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+      `;
+
+      /**
+       * Displays an accessible inline error message for a given field
+       */
+      function showFieldError(fieldConfig, message) {
+        const inputEl = document.getElementById(fieldConfig.id);
+        const errorEl = document.getElementById(`${fieldConfig.id}-error`);
+        if (!inputEl || !errorEl) return;
+
+        inputEl.setAttribute('aria-invalid', 'true');
+        inputEl.classList.remove('border-slate-300', 'focus:border-indigo-600', 'focus:ring-indigo-600/25');
+        inputEl.classList.add('border-rose-600', 'bg-rose-50/30', 'focus:border-rose-600', 'focus:ring-rose-600/25');
+
+        errorEl.innerHTML = `${errorIconSvg}<span>${message}</span>`;
+        errorEl.classList.remove('hidden');
+      }
+
+      /**
+       * Clears an inline error message and restores valid styling
+       */
+      function clearFieldError(fieldId) {
+        const inputEl = document.getElementById(fieldId);
+        const errorEl = document.getElementById(`${fieldId}-error`);
+        if (!inputEl || !errorEl) return;
+
+        inputEl.setAttribute('aria-invalid', 'false');
+        inputEl.classList.remove('border-rose-600', 'bg-rose-50/30', 'focus:border-rose-600', 'focus:ring-rose-600/25');
+        inputEl.classList.add('border-slate-300', 'focus:border-indigo-600', 'focus:ring-indigo-600/25');
+
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+
+      /**
+       * Requirement 3: Automatically clear error message when user begins correcting the field
+       */
+      fields.forEach((fieldConfig) => {
+        const inputEl = document.getElementById(fieldConfig.id);
+        if (!inputEl) return;
+
+        const eventType = inputEl.tagName === 'SELECT' ? 'change' : 'input';
+        inputEl.addEventListener(eventType, () => {
+          if (inputEl.getAttribute('aria-invalid') === 'true') {
+            clearFieldError(fieldConfig.id);
+          }
+          // Hide top summary banner if all fields no longer show invalid state
+          const stillInvalid = fields.some(
+            (f) => document.getElementById(f.id)?.getAttribute('aria-invalid') === 'true'
+          );
+          if (!stillInvalid) {
+            formSummaryAlert.classList.add('hidden');
+          }
+        });
+      });
+
+      /**
+       * Toggle submit button loading state during fetch()
+       */
+      function setLoadingState(isLoading) {
+        submitBtn.disabled = isLoading;
+        submitBtnText.textContent = isLoading ? 'Sending to API...' : 'Submit Inquiry via API';
+        if (isLoading) {
+          submitSpinner.classList.remove('hidden');
+        } else {
+          submitSpinner.classList.add('hidden');
+        }
+      }
+
+      /**
+       * Render API Response (Success or Error) into the DOM
+       */
+      function renderApiResult({ ok, status, endpoint, title, message, payload }) {
+        apiResultSection.classList.remove('hidden', 'border-emerald-300', 'border-rose-300');
+        apiResultHeader.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-rose-50', 'border-rose-200', 'text-rose-950');
+        apiStatusBadge.classList.remove('bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+        if (ok) {
+          apiResultSection.classList.add('border-emerald-300');
+          apiResultHeader.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+          apiStatusBadge.classList.add('bg-emerald-100', 'text-emerald-800');
+          apiStatusBadge.textContent = `HTTP ${status} OK`;
+          apiResultIcon.innerHTML = `
+            <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          `;
+        } else {
+          apiResultSection.classList.add('border-rose-300');
+          apiResultHeader.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
+          apiStatusBadge.classList.add('bg-rose-100', 'text-rose-800');
+          apiStatusBadge.textContent = status ? `HTTP ${status} ERROR` : 'NETWORK ERROR';
+          apiResultIcon.innerHTML = `
+            <svg class="w-5 h-5 text-rose-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+          `;
+        }
+
+        apiResultTitle.textContent = title;
+        apiResultMessage.textContent = message;
+
+        if (payload) {
+          apiPayloadWrapper.classList.remove('hidden');
+          apiEndpointLabel.textContent = endpoint;
+          apiJsonOutput.textContent = JSON.stringify(payload, null, 2);
+        } else {
+          apiPayloadWrapper.classList.add('hidden');
+        }
+
+        apiResultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      /**
+       * Requirement 2 & 4: Intercept submit with preventDefault(), validate, and call fetch()
+       */
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        // Hide any previous API result banner while re-validating
+        apiResultSection.classList.add('hidden');
+
+        let firstInvalidElement = null;
+        let errorCount = 0;
+
+        // Validate every field
+        fields.forEach((fieldConfig) => {
+          const inputEl = document.getElementById(fieldConfig.id);
+          const errorMessage = fieldConfig.validate(inputEl.value);
+
+          if (errorMessage) {
+            showFieldError(fieldConfig, errorMessage);
+            errorCount += 1;
+            if (!firstInvalidElement) {
+              firstInvalidElement = inputEl;
+            }
+          } else {
+            clearFieldError(fieldConfig.id);
+          }
+        });
+
+        // If validation failed, show accessible DOM error banner and focus first invalid input
+        if (errorCount > 0) {
+          formSummaryTitle.textContent =
+            errorCount === 1
+              ? '1 field requires your attention before submitting.'
+              : `${errorCount} fields require your attention before submitting.`;
+          formSummaryAlert.classList.remove('hidden');
+          if (firstInvalidElement) {
+            firstInvalidElement.focus();
+          }
+          return;
+        }
+
+        // All fields are valid: hide validation summary and execute fetch()
+        formSummaryAlert.classList.add('hidden');
+        setLoadingState(true);
+
+        const formDataPayload = {
+          fullName: document.getElementById('fullName').value.trim(),
+          emailAddress: document.getElementById('emailAddress').value.trim(),
+          websiteUrl: document.getElementById('websiteUrl').value.trim(),
+          inquiryTopic: document.getElementById('inquiryTopic').value,
+          projectMessage: document.getElementById('projectMessage').value.trim(),
+          submittedAt: new Date().toISOString(),
+        };
+
+        // Use valid public REST endpoint or intentionally invalid URL when testing error handling
+        const apiUrl = simulateApiErrorCheckbox.checked
+          ? 'https://jsonplaceholder.typicode.com/invalid-endpoint-404'
+          : 'https://jsonplaceholder.typicode.com/posts';
+
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: JSON.stringify(formDataPayload),
+        })
+          .then((response) => {
+            // Explicitly check response.ok to catch HTTP 404/500 errors
+            if (!response.ok) {
+              const httpError = new Error(
+                `Server responded with HTTP status ${response.status} (${response.statusText || 'Not Found'}).`
+              );
+              httpError.status = response.status;
+              throw httpError;
+            }
+            return response.json().then((data) => ({
+              status: response.status,
+              data,
+            }));
+          })
+          .then(({ status, data }) => {
+            renderApiResult({
+              ok: true,
+              status,
+              endpoint: `POST ${apiUrl}`,
+              title: 'Inquiry Submitted Successfully',
+              message: `Thank you, ${formDataPayload.fullName}. Your inquiry was transmitted to the public API and assigned record ID #${data.id}.`,
+              payload: data,
+            });
+          })
+          .catch((error) => {
+            // Handle network failures and non-OK HTTP responses gracefully in the DOM
+            renderApiResult({
+              ok: false,
+              status: error.status || null,
+              endpoint: `POST ${apiUrl}`,
+              title: 'API Request Failed',
+              message: `Unable to complete the submission: ${error.message} Please verify your connection or uncheck the simulated error option and try again.`,
+              payload: {
+                error: error.message,
+                endpoint: apiUrl,
+                timestamp: new Date().toISOString(),
+              },
+            });
+          })
+          .finally(() => {
+            setLoadingState(false);
+          });
+      });
+
+      /**
+       * Reset button clears inputs, error states, and API output
+       */
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        fields.forEach((fieldConfig) => clearFieldError(fieldConfig.id));
+        formSummaryAlert.classList.add('hidden');
+        apiResultSection.classList.add('hidden');
+        document.getElementById('fullName').focus();
+      });
+    })();
+  </script>
+</body>
+</html>
