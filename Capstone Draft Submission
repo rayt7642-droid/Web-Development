@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast &amp; Root Coffee Co. | Small-Batch Roastery</title>
+  <style>
+    :root {
+      --bg-page: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-dark: #231914;
+      --bg-accent-soft: #efe7dd;
+      --text-primary: #1f1916;
+      --text-secondary: #4a3f39;
+      --text-on-dark: #ffffff;
+      --accent: #7a3e1d;
+      --accent-hover: #5c2d13;
+      --border-color: #d8cfc4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 0.5rem 1rem;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+
+    .container {
+      width: 90%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .section-padding { padding: 3rem 0; }
+
+    .site-header {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 1rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      text-decoration: none;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-list button {
+      background: none;
+      border: none;
+      color: var(--text-on-dark);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .nav-list button:hover,
+    .nav-list button:focus,
+    .nav-list button[aria-current="page"] {
+      background-color: var(--accent);
+    }
+
+    .hero, .page-banner {
+      background-color: var(--bg-accent-soft);
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero h1, .page-banner h1 {
+      margin-top: 0;
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      line-height: 1.2;
+    }
+
+    .btn, .filter-btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+      border: 2px solid var(--accent);
+      padding: 0.65rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover, .btn:focus,
+    .filter-btn:hover, .filter-btn:focus {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card, .info-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .card h3 { margin-top: 0; margin-bottom: 0.35rem; }
+
+    .meta {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0;
+    }
+
+    .calculator-section {
+      background-color: var(--bg-accent-soft);
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .calc-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      margin: 1.5rem 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label { font-weight: 600; }
+
+    .form-group input, .form-group select {
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: 1px solid var(--text-secondary);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .result-banner {
+      background-color: var(--bg-card);
+      border-left: 5px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+    }
+
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 1.75rem 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .calc-box { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" onclick="switchPage('home')">Roast &amp; Root</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><button type="button" id="nav-home" aria-current="page" onclick="switchPage('home')">Home</button></li>
+          <li><button type="button" id="nav-menu" onclick="switchPage('menu')">Menu &amp; Hours</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <div id="page-home">
+      <section class="hero">
+        <div class="container">
+          <h1>Small-Batch Coffee Roasted Every Tuesday</h1>
+          <p>Ethically sourced single-origin beans roasted in small drums for clarity, sweetness, and balance in every cup.</p>
+          <button type="button" class="btn" onclick="switchPage('menu')">Explore Our Menu</button>
+        </div>
+      </section>
+
+      <section class="container section-padding">
+        <h2>Current Seasonal Roasts</h2>
+        <div class="grid-cards">
+          <article class="card">
+            <h3>Ethiopia Yirgacheffe</h3>
+            <p class="meta">Washed Process &bull; Light Roast</p>
+            <p>Bright floral aromatics with tasting notes of bergamot, white peach, and honeyed lemon tea. Best suited for pour-over brewing.</p>
+          </article>
+          <article class="card">
+            <h3>Colombia Huila</h3>
+            <p class="meta">Honey Process &bull; Medium Roast</p>
+            <p>Rich caramel body balanced with crisp red apple acidity and a lingering toasted almond finish. Versatile for drip or espresso.</p>
+          </article>
+          <article class="card">
+            <h3>Sumatra Mandheling</h3>
+            <p class="meta">Wet-Hulled &bull; Dark Roast</p>
+            <p>Full-bodied and low-acid with deep notes of dark cocoa, cedar spice, and brown sugar. Ideal for French press or cold brew.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="calculator-section">
+        <div class="container">
+          <h2>Pour-Over Brew Ratio Calculator</h2>
+          <p>Dial in your morning cup using our standard 1:16 coffee-to-water golden ratio.</p>
+
+          <form id="brew-form" class="calc-box">
+            <div class="form-group">
+              <label for="cups-input">Number of 8 oz Cups (1 to 10):</label>
+              <input type="number" id="cups-input" name="cups" min="1" max="10" value="2" required>
+            </div>
+
+            <div class="form-group">
+              <label for="strength-select">Brew Strength:</label>
+              <select id="strength-select" name="strength">
+                <option value="17">Light (1:17 ratio)</option>
+                <option value="16" selected>Standard (1:16 ratio)</option>
+                <option value="14">Strong (1:14 ratio)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn">Calculate Recipe</button>
+          </form>
+
+          <div id="brew-result" class="result-banner" role="status" aria-live="polite">
+            For <strong>2 cups</strong> at a <strong>1:16 ratio</strong>, use <strong>30g of coffee</strong> and <strong>480g (ml) of water</strong>.
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <div id="page-menu" class="hidden">
+      <section class="page-banner">
+        <div class="container">
+          <h1>Cafe Menu &amp; Bakery</h1>
+          <p>All espresso drinks are available with whole milk, oat milk, or almond milk at no extra charge.</p>
+        </div>
+      </section>
+
+      <section class="container section-padding">
+        <div class="filter-bar" role="group" aria-label="Filter menu items">
+          <button type="button" class="filter-btn active" data-filter="all">All Items</button>
+          <button type="button" class="filter-btn" data-filter="coffee">Espresso &amp; Brew</button>
+          <button type="button" class="filter-btn" data-filter="bakery">Fresh Bakery</button>
+        </div>
+
+        <div class="grid-cards" id="menu-grid">
+          <article class="card menu-item" data-category="coffee">
+            <h3>Honey Oat Cortado</h3>
+            <p class="meta">$4.50 &bull; Espresso</p>
+            <p>Double shot of our Colombia Huila espresso cut with velvety steamed oat milk and a touch of local wildflower honey.</p>
+          </article>
+
+          <article class="card menu-item" data-category="coffee">
+            <h3>Kyoto Slow-Drip Cold Brew</h3>
+            <p class="meta">$5.00 &bull; Cold Coffee</p>
+            <p>Brewed drop-by-drop over 12 hours for a syrupy, chocolate-forward finish served over hand-chipped ice.</p>
+          </article>
+
+          <article class="card menu-item" data-category="coffee">
+            <h3>Hand-Poured V60</h3>
+            <p class="meta">$5.25 &bull; Filter Coffee</p>
+            <p>Brewed to order using your choice of our current single-origin seasonal roasts.</p>
+          </article>
+
+          <article class="card menu-item" data-category="bakery">
+            <h3>Cardamom Morning Bun</h3>
+            <p class="meta">$4.25 &bull; Vegetarian</p>
+            <p>Flaky laminated brioche dough swirled with freshly ground green cardamom, orange zest, and raw cane sugar.</p>
+          </article>
+
+          <article class="card menu-item" data-category="bakery">
+            <h3>Brown Butter Banana Bread</h3>
+            <p class="meta">$3.75 &bull; Nut-Free</p>
+            <p>Baked every morning with roasted ripe bananas, browned cultured butter, and flaky sea salt.</p>
+          </article>
+
+          <article class="card menu-item" data-category="bakery">
+            <h3>Tahini Chocolate Chip Cookie</h3>
+            <p class="meta">$3.50 &bull; Vegan</p>
+            <p>Crisp edges with a chewy center made from sesame tahini, 70% dark chocolate chunks, and maple syrup.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container section-padding">
+        <h2>Visit Our Roastery</h2>
+        <div class="info-box">
+          <p><strong>Address:</strong> 412 Elm Street, Suite B</p>
+          <p><strong>Monday &ndash; Friday:</strong> 7:00 AM &ndash; 5:00 PM</p>
+          <p><strong>Saturday &ndash; Sunday:</strong> 8:00 AM &ndash; 4:00 PM</p>
+          <p><strong>Public Cuppings:</strong> Every Saturday at 10:00 AM (Free &amp; open to all)</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Roast &amp; Root Coffee Co. &bull; 412 Elm Street &bull; Open Daily 7:00 AM &ndash; 5:00 PM</p>
+    </div>
+  </footer>
+
+  <script>
+
+    function switchPage(pageName) {
+      const homeDiv = document.getElementById('page-home');
+      const menuDiv = document.getElementById('page-menu');
+      const navHome = document.getElementById('nav-home');
+      const navMenu = document.getElementById('nav-menu');
+
+      if (pageName === 'home') {
+        homeDiv.classList.remove('hidden');
+        menuDiv.classList.add('hidden');
+        navHome.setAttribute('aria-current', 'page');
+        navMenu.removeAttribute('aria-current');
+      } else {
+        homeDiv.classList.add('hidden');
+        menuDiv.classList.remove('hidden');
+        navMenu.setAttribute('aria-current', 'page');
+        navHome.removeAttribute('aria-current');
+      }
+      window.scrollTo(0, 0);
+    }
+
+
+    document.getElementById('brew-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const cups = parseInt(document.getElementById('cups-input').value, 10);
+      const ratio = parseInt(document.getElementById('strength-select').value, 10);
+      const resultBox = document.getElementById('brew-result');
+
+      if (isNaN(cups) || cups < 1 || cups > 10) {
+        resultBox.textContent = 'Please enter a valid number of cups between 1 and 10.';
+        return;
+      }
+
+      const waterGrams = cups * 240;
+      const coffeeGrams = Math.round(waterGrams / ratio);
+      resultBox.innerHTML =
+        `For <strong>${cups} ${cups === 1 ? 'cup' : 'cups'}</strong> at a <strong>1:${ratio} ratio</strong>, use <strong>${coffeeGrams}g of coffee</strong> and <strong>${waterGrams}g (ml) of water</strong>.`;
+    });
+
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach((btn) => btn.classList.remove('active'));
+        button.classList.add('active');
+        const category = button.getAttribute('data-filter');
+
+        menuItems.forEach((item) => {
+          item.style.display = (category === 'all' || item.getAttribute('data-category') === category)
+            ? 'block'
+            : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
