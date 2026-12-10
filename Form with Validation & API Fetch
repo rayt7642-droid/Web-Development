@@ -72,7 +72,7 @@
         </p>
       </div>
 
-      <!-- Accessible Form (novalidate allows custom accessible DOM error rendering) -->
+      <!-- Accessible Form -->
       <form id="inquiryForm" novalidate class="p-6 sm:p-8 space-y-6">
         <!-- Global Screen-Reader / Visual Summary Banner for Validation Errors -->
         <div
@@ -98,7 +98,7 @@
 
         <!-- Two-Column Responsive Row for Name & Email -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <!-- Field 1: Full Name (type="text") -->
+          <!-- Field 1: Full Name -->
           <div>
             <label for="fullName" class="block text-sm font-semibold text-slate-900 mb-1.5">
               Full Name <span class="text-rose-700" aria-hidden="true">*</span>
@@ -126,7 +126,7 @@
             ></p>
           </div>
 
-          <!-- Field 2: Email Address (type="email") -->
+          <!-- Field 2: Email Address -->
           <div>
             <label for="emailAddress" class="block text-sm font-semibold text-slate-900 mb-1.5">
               Email Address <span class="text-rose-700" aria-hidden="true">*</span>
@@ -157,7 +157,7 @@
 
         <!-- Two-Column Responsive Row for Website URL & Topic -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <!-- Field 3: Portfolio / Website URL (type="url") -->
+          <!-- Field 3: Website URL -->
           <div>
             <label for="websiteUrl" class="block text-sm font-semibold text-slate-900 mb-1.5">
               Website or Portfolio URL <span class="text-rose-700" aria-hidden="true">*</span>
@@ -185,7 +185,7 @@
             ></p>
           </div>
 
-          <!-- Field 4: Inquiry Category (<select>) -->
+          <!-- Field 4: Inquiry Category -->
           <div>
             <label for="inquiryTopic" class="block text-sm font-semibold text-slate-900 mb-1.5">
               Inquiry Topic <span class="text-rose-700" aria-hidden="true">*</span>
@@ -217,7 +217,7 @@
           </div>
         </div>
 
-        <!-- Field 5: Project Details (<textarea>) -->
+        <!-- Field 5: Project Details -->
         <div>
           <label for="projectMessage" class="block text-sm font-semibold text-slate-900 mb-1.5">
             Project Summary <span class="text-rose-700" aria-hidden="true">*</span>
@@ -242,20 +242,6 @@
             aria-live="polite"
             class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-700"
           ></p>
-        </div>
-
-        <!-- Bonus Control: Optional Toggle to Test API Failure / Error Handling -->
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
-          <input
-            type="checkbox"
-            id="simulateApiError"
-            name="simulateApiError"
-            class="mt-1 h-4 w-4 rounded border-slate-400 text-indigo-700 focus:ring-2 focus:ring-indigo-600"
-          />
-          <label for="simulateApiError" class="text-xs sm:text-sm text-slate-700 leading-snug cursor-pointer">
-            <span class="font-semibold text-slate-900">Simulate API Error (Test <code class="font-mono text-xs bg-slate-200/80 px-1 py-0.5 rounded">response.ok</code> &amp; <code class="font-mono text-xs bg-slate-200/80 px-1 py-0.5 rounded">.catch()</code>):</span>
-            Check this box to send the request to a non-existent endpoint (<code class="font-mono text-xs">404</code>) and verify graceful DOM error handling.
-          </label>
         </div>
 
         <!-- Form Action Buttons -->
@@ -283,7 +269,7 @@
       </form>
     </div>
 
-    <!-- Live API Output Region (Success or Error Feedback in DOM) -->
+    <!-- Live API Output Region -->
     <section
       id="apiResultSection"
       aria-live="polite"
@@ -301,7 +287,6 @@
       <div class="p-6 bg-white space-y-4">
         <p id="apiResultMessage" class="text-sm text-slate-700 leading-relaxed"></p>
 
-        <!-- Rendered JSON Payload / Live Quote Card -->
         <div id="apiPayloadWrapper" class="hidden space-y-3">
           <div class="rounded-xl bg-slate-900 text-slate-100 p-4 overflow-x-auto">
             <div class="flex items-center justify-between text-xs text-slate-400 mb-2 border-b border-slate-800 pb-1.5">
@@ -328,13 +313,11 @@
     (function () {
       'use strict';
 
-      // DOM References
       const form = document.getElementById('inquiryForm');
       const resetBtn = document.getElementById('resetBtn');
       const submitBtn = document.getElementById('submitBtn');
       const submitBtnText = document.getElementById('submitBtnText');
       const submitSpinner = document.getElementById('submitSpinner');
-      const simulateApiErrorCheckbox = document.getElementById('simulateApiError');
 
       const formSummaryAlert = document.getElementById('formSummaryAlert');
       const formSummaryTitle = document.getElementById('formSummaryTitle');
@@ -349,11 +332,11 @@
       const apiEndpointLabel = document.getElementById('apiEndpointLabel');
       const apiJsonOutput = document.getElementById('apiJsonOutput');
 
-      // Field definitions with custom empty & format validators
+      const API_ENDPOINT = 'https://jsonplaceholder.typicode.com/posts';
+
       const fields = [
         {
           id: 'fullName',
-          label: 'Full Name',
           validate: (value) => {
             if (!value.trim()) {
               return 'Full Name is required. Please enter your name.';
@@ -366,13 +349,11 @@
         },
         {
           id: 'emailAddress',
-          label: 'Email Address',
           validate: (value) => {
             const trimmed = value.trim();
             if (!trimmed) {
               return 'Email Address is required.';
             }
-            // Format validation: must contain @ and valid domain structure
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
             if (!trimmed.includes('@') || !emailRegex.test(trimmed)) {
               return 'Please enter a valid email address containing "@" and a domain (e.g., name@domain.com).';
@@ -382,13 +363,11 @@
         },
         {
           id: 'websiteUrl',
-          label: 'Website or Portfolio URL',
           validate: (value) => {
             const trimmed = value.trim();
             if (!trimmed) {
               return 'Website or Portfolio URL is required.';
             }
-            // Format validation using built-in URL parser + protocol check
             try {
               const parsed = new URL(trimmed);
               if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
@@ -405,7 +384,6 @@
         },
         {
           id: 'inquiryTopic',
-          label: 'Inquiry Topic',
           validate: (value) => {
             if (!value.trim()) {
               return 'Please select an inquiry topic from the dropdown list.';
@@ -415,7 +393,6 @@
         },
         {
           id: 'projectMessage',
-          label: 'Project Summary',
           validate: (value) => {
             const trimmed = value.trim();
             if (!trimmed) {
@@ -429,16 +406,12 @@
         },
       ];
 
-      // Inline SVG warning icon for field errors
       const errorIconSvg = `
         <svg class="w-4 h-4 text-rose-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
         </svg>
       `;
 
-      /**
-       * Displays an accessible inline error message for a given field
-       */
       function showFieldError(fieldConfig, message) {
         const inputEl = document.getElementById(fieldConfig.id);
         const errorEl = document.getElementById(`${fieldConfig.id}-error`);
@@ -452,9 +425,6 @@
         errorEl.classList.remove('hidden');
       }
 
-      /**
-       * Clears an inline error message and restores valid styling
-       */
       function clearFieldError(fieldId) {
         const inputEl = document.getElementById(fieldId);
         const errorEl = document.getElementById(`${fieldId}-error`);
@@ -468,9 +438,6 @@
         errorEl.classList.add('hidden');
       }
 
-      /**
-       * Requirement 3: Automatically clear error message when user begins correcting the field
-       */
       fields.forEach((fieldConfig) => {
         const inputEl = document.getElementById(fieldConfig.id);
         if (!inputEl) return;
@@ -480,7 +447,6 @@
           if (inputEl.getAttribute('aria-invalid') === 'true') {
             clearFieldError(fieldConfig.id);
           }
-          // Hide top summary banner if all fields no longer show invalid state
           const stillInvalid = fields.some(
             (f) => document.getElementById(f.id)?.getAttribute('aria-invalid') === 'true'
           );
@@ -490,9 +456,6 @@
         });
       });
 
-      /**
-       * Toggle submit button loading state during fetch()
-       */
       function setLoadingState(isLoading) {
         submitBtn.disabled = isLoading;
         submitBtnText.textContent = isLoading ? 'Sending to API...' : 'Submit Inquiry via API';
@@ -503,9 +466,6 @@
         }
       }
 
-      /**
-       * Render API Response (Success or Error) into the DOM
-       */
       function renderApiResult({ ok, status, endpoint, title, message, payload }) {
         apiResultSection.classList.remove('hidden', 'border-emerald-300', 'border-rose-300');
         apiResultHeader.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-rose-50', 'border-rose-200', 'text-rose-950');
@@ -547,19 +507,13 @@
         apiResultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      /**
-       * Requirement 2 & 4: Intercept submit with preventDefault(), validate, and call fetch()
-       */
       form.addEventListener('submit', function (event) {
         event.preventDefault();
-
-        // Hide any previous API result banner while re-validating
         apiResultSection.classList.add('hidden');
 
         let firstInvalidElement = null;
         let errorCount = 0;
 
-        // Validate every field
         fields.forEach((fieldConfig) => {
           const inputEl = document.getElementById(fieldConfig.id);
           const errorMessage = fieldConfig.validate(inputEl.value);
@@ -575,7 +529,6 @@
           }
         });
 
-        // If validation failed, show accessible DOM error banner and focus first invalid input
         if (errorCount > 0) {
           formSummaryTitle.textContent =
             errorCount === 1
@@ -588,7 +541,6 @@
           return;
         }
 
-        // All fields are valid: hide validation summary and execute fetch()
         formSummaryAlert.classList.add('hidden');
         setLoadingState(true);
 
@@ -601,12 +553,7 @@
           submittedAt: new Date().toISOString(),
         };
 
-        // Use valid public REST endpoint or intentionally invalid URL when testing error handling
-        const apiUrl = simulateApiErrorCheckbox.checked
-          ? 'https://jsonplaceholder.typicode.com/invalid-endpoint-404'
-          : 'https://jsonplaceholder.typicode.com/posts';
-
-        fetch(apiUrl, {
+        fetch(API_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json; charset=UTF-8',
@@ -614,10 +561,9 @@
           body: JSON.stringify(formDataPayload),
         })
           .then((response) => {
-            // Explicitly check response.ok to catch HTTP 404/500 errors
             if (!response.ok) {
               const httpError = new Error(
-                `Server responded with HTTP status ${response.status} (${response.statusText || 'Not Found'}).`
+                `Server responded with HTTP status ${response.status} (${response.statusText || 'Error'}).`
               );
               httpError.status = response.status;
               throw httpError;
@@ -631,23 +577,22 @@
             renderApiResult({
               ok: true,
               status,
-              endpoint: `POST ${apiUrl}`,
+              endpoint: `POST ${API_ENDPOINT}`,
               title: 'Inquiry Submitted Successfully',
               message: `Thank you, ${formDataPayload.fullName}. Your inquiry was transmitted to the public API and assigned record ID #${data.id}.`,
               payload: data,
             });
           })
           .catch((error) => {
-            // Handle network failures and non-OK HTTP responses gracefully in the DOM
             renderApiResult({
               ok: false,
               status: error.status || null,
-              endpoint: `POST ${apiUrl}`,
+              endpoint: `POST ${API_ENDPOINT}`,
               title: 'API Request Failed',
-              message: `Unable to complete the submission: ${error.message} Please verify your connection or uncheck the simulated error option and try again.`,
+              message: `Unable to complete the submission: ${error.message} Please verify your internet connection and try again.`,
               payload: {
                 error: error.message,
-                endpoint: apiUrl,
+                endpoint: API_ENDPOINT,
                 timestamp: new Date().toISOString(),
               },
             });
@@ -657,9 +602,6 @@
           });
       });
 
-      /**
-       * Reset button clears inputs, error states, and API output
-       */
       resetBtn.addEventListener('click', () => {
         form.reset();
         fields.forEach((fieldConfig) => clearFieldError(fieldConfig.id));
